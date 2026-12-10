@@ -94,7 +94,7 @@ class MvmnetClientTest(unittest.TestCase):
         self.assertEqual(post[0].kwargs['json'], {
             'domain': 'example.com', 'rtype': 'TXT',
             'ldata': '_acme-challenge.www', 'rdata': 'token'})
-        sig = hashlib.sha1((APP_ID + APP_KEY + 'POST' + APP_SEED).encode()).hexdigest()
+        sig = hashlib.sha1('app-id+app-key+POST+app-seed'.encode()).hexdigest()
         self.assertEqual(post[0].kwargs['headers'],
                          {'X-Mvm-Application': APP_ID, 'X-Mvm-Signature': sig})
 

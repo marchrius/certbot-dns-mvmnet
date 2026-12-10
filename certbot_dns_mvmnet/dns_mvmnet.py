@@ -117,8 +117,9 @@ class _MvmnetClient:
             'Unable to find a MVMNET zone for {0} ({1})'.format(domain, last_error))
 
     def _request(self, method, endpoint, params=None, json=None):
+        # The API expects literal '+' separators: sha1("id+key+METHOD+seed")
         signature = hashlib.sha1(
-            (self.app_id + self.app_key + method + self.app_seed).encode()).hexdigest()
+            '+'.join([self.app_id, self.app_key, method, self.app_seed]).encode()).hexdigest()
         headers = {'X-Mvm-Application': self.app_id, 'X-Mvm-Signature': signature}
         url = '{0}/{1}'.format(self.api_url, endpoint)
         try:
